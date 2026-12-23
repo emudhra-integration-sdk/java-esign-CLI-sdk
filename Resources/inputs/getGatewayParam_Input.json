@@ -33,6 +33,7 @@
   "proxyIp": "proxyIp",
   "proxyPort": 0,
   "sessionTimeout": 0,
+  "signatureContents": 32768,
   "proxyUserID": "proxyUserID",
   "proxyUserPassword": "proxyUserPassword"
 }

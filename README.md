@@ -129,6 +129,7 @@ Every input shares these connection/credential fields:
 | `pfxAlias` | Key alias inside the PFX |
 | `proxyReq`, `proxyIp`, `proxyPort`, `proxyUserID`, `proxyUserPassword` | Optional HTTP proxy settings |
 | `sessionTimeout` | Connection timeout in ms (`0` = library default) |
+| `signatureContents` | Optional. Bytes reserved in the PDF for the signature (default `32768`). Use the same value for `getGatewayParam` and `getSignedPdf` of a transaction. |
 
 ### `getGatewayParam`
 

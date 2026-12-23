@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.2.0] - 2026-12-23
+
+### Added
+- Optional `signatureContents` field in every input JSON: the bytes reserved in the PDF for the signature. Previously the CLI always passed `0`, so the library's 21,000-byte default was used with no way to change it.
+
+### Changed
+- The reserved signature space now defaults to **32,768 bytes** when `signatureContents` is absent or `0`. eMudhra's RSA-4096 eSign chain (CCA directive, December 2026) makes a signature with timestamp and LTV about 20 KB, which leaves only ~1 KB in the old 21,000-byte space.
+- `getGatewayParam` and `getSignedPdf` of one transaction must use the same value. Finish or abandon in-flight transactions before upgrading the CLI.
+
+---
+
 ## [1.1.0] - 2026-06-26
 
 ### Changed

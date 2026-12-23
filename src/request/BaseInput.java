@@ -179,6 +179,26 @@ public class BaseInput {
         this.proxyUserPassword = proxyUserPassword;
     }
 
+    /**
+     * Bytes reserved in the PDF for the signature. 0 (or absent from the JSON)
+     * means {@link #DEFAULT_SIGNATURE_CONTENTS}. GETGATEWAYPARAM and GETSIGNEDPDF
+     * of one transaction must use the same value.
+     */
+    public int getSignatureContents() {
+        return signatureContents > 0 ? signatureContents : DEFAULT_SIGNATURE_CONTENTS;
+    }
+
+    /**
+     * @param signatureContents bytes to reserve for the signature
+     */
+    public void setSignatureContents(int signatureContents) {
+        this.signatureContents = signatureContents;
+    }
+
+    /** Enough for the RSA-4096 eSign chain with timestamp and LTV (~20 KB) plus headroom. */
+    public static final int DEFAULT_SIGNATURE_CONTENTS = 32768;
+
+    private int signatureContents;
     private String aspId;
     private String eSignURL;
     private String eSignURLV2;

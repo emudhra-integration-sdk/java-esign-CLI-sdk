@@ -185,7 +185,7 @@ public class ESignASPLibraryCLI {
                 req.getSessionTimeout(),
                 eSignSettings.LogType.AllLog,
                 req.getProxyUserID(),
-                req.getProxyUserPassword(), null, 0);
+                req.getProxyUserPassword(), null, req.getSignatureContents());
     }
     
     private static Map<String, String> getRequestParametersMap(Map<String, String[]> map) {
